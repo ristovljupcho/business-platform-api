@@ -6,11 +6,11 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
          https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
     <!-- Creates the shop schema. -->
-    <changeSet id="createShopSchema" author="businessPlatform" dbms="postgresql" runAlways="true" runOnChange="true" logicalFilePath="db/changelog/changes/create_shop_schema.xml">
+    <changeSet id="createShopSchema" author="businessPlatform" dbms="postgresql" runOnChange="true" logicalFilePath="db/changelog/changes/create_shop_schema.xml">
         <sql>CREATE SCHEMA IF NOT EXISTS shop;</sql>
     </changeSet>
     <!-- Creates the users table. -->
-    <changeSet id="createAppUser" author="businessPlatform" dbms="postgresql" runAlways="true" runOnChange="true" logicalFilePath="db/changelog/changes/create_app_user.xml">
+    <changeSet id="createAppUser" author="businessPlatform" dbms="postgresql" runOnChange="true" logicalFilePath="db/changelog/changes/create_app_user.xml">
         <preConditions onFail="MARK_RAN" onError="HALT">
             <not>
                 <tableExists schemaName="shop" tableName="users" />
@@ -50,7 +50,7 @@
         ]]></sql>
     </changeSet>
     <!-- Creates the category table. -->
-    <changeSet id="createCategory" author="businessPlatform" dbms="postgresql" runAlways="true" runOnChange="true" logicalFilePath="db/changelog/changes/create_category.xml">
+    <changeSet id="createCategory" author="businessPlatform" dbms="postgresql" runOnChange="true" logicalFilePath="db/changelog/changes/create_category.xml">
         <preConditions onFail="MARK_RAN" onError="HALT">
             <not>
                 <tableExists schemaName="shop" tableName="category" />
@@ -87,7 +87,7 @@
         ]]></sql>
     </changeSet>
     <!-- Creates the product table. -->
-    <changeSet id="createProduct" author="businessPlatform" dbms="postgresql" runAlways="true" runOnChange="true" logicalFilePath="db/changelog/changes/create_product.xml">
+    <changeSet id="createProduct" author="businessPlatform" dbms="postgresql" runOnChange="true" logicalFilePath="db/changelog/changes/create_product.xml">
         <preConditions onFail="MARK_RAN" onError="HALT">
             <not>
                 <tableExists schemaName="shop" tableName="product" />
@@ -134,7 +134,7 @@
         </createIndex>
     </changeSet>
     <!-- Creates the product_variant table. -->
-    <changeSet id="createProductVariant" author="businessPlatform" dbms="postgresql" runAlways="true" runOnChange="true" logicalFilePath="db/changelog/changes/create_product_variant.xml">
+    <changeSet id="createProductVariant" author="businessPlatform" dbms="postgresql" runOnChange="true" logicalFilePath="db/changelog/changes/create_product_variant.xml">
         <preConditions onFail="MARK_RAN" onError="HALT">
             <not>
                 <tableExists schemaName="shop" tableName="product_variant" />
@@ -198,7 +198,7 @@
         ]]></sql>
     </changeSet>
     <!-- Creates the product_image table. -->
-    <changeSet id="createProductImage" author="businessPlatform" dbms="postgresql" runAlways="true" runOnChange="true" logicalFilePath="db/changelog/changes/create_product_image.xml">
+    <changeSet id="createProductImage" author="businessPlatform" dbms="postgresql" runOnChange="true" logicalFilePath="db/changelog/changes/create_product_image.xml">
         <preConditions onFail="MARK_RAN" onError="HALT">
             <not>
                 <tableExists schemaName="shop" tableName="product_image" />
@@ -264,7 +264,7 @@
         <sql>ALTER TABLE IF EXISTS shop."order" RENAME TO orders;</sql>
     </changeSet>
     <!-- Creates the orders table. -->
-    <changeSet id="createShopOrder" author="businessPlatform" dbms="postgresql" runAlways="true" runOnChange="true" logicalFilePath="db/changelog/changes/create_shop_order.xml">
+    <changeSet id="createShopOrder" author="businessPlatform" dbms="postgresql" runOnChange="true" logicalFilePath="db/changelog/changes/create_shop_order.xml">
         <preConditions onFail="MARK_RAN" onError="HALT">
             <not>
                 <tableExists schemaName="shop" tableName="orders" />
@@ -363,7 +363,7 @@
         ]]></sql>
     </changeSet>
     <!-- Creates the order_item table. -->
-    <changeSet id="createOrderItem" author="businessPlatform" dbms="postgresql" runAlways="true" runOnChange="true" logicalFilePath="db/changelog/changes/create_order_item.xml">
+    <changeSet id="createOrderItem" author="businessPlatform" dbms="postgresql" runOnChange="true" logicalFilePath="db/changelog/changes/create_order_item.xml">
         <preConditions onFail="MARK_RAN" onError="HALT">
             <not>
                 <tableExists schemaName="shop" tableName="order_item" />
@@ -426,7 +426,7 @@
         ]]></sql>
     </changeSet>
     <!-- Adds the optional user reference to the orders table. -->
-    <changeSet id="addShopOrderUser" author="businessPlatform" dbms="postgresql" runAlways="true" runOnChange="true" logicalFilePath="db/changelog/changes/add_shop_order_user.xml">
+    <changeSet id="addShopOrderUser" author="businessPlatform" dbms="postgresql" runOnChange="true" logicalFilePath="db/changelog/changes/add_shop_order_user.xml">
         <preConditions onFail="MARK_RAN" onError="HALT">
             <not>
                 <columnExists schemaName="shop" tableName="orders" columnName="user_id" />
@@ -444,7 +444,7 @@
         </createIndex>
     </changeSet>
     <!-- Creates the billing address table. -->
-    <changeSet id="createBillingAddress" author="businessPlatform" dbms="postgresql" runAlways="true" runOnChange="true">
+    <changeSet id="createBillingAddress" author="businessPlatform" dbms="postgresql" runOnChange="true">
         <preConditions onFail="MARK_RAN" onError="HALT">
             <not>
                 <tableExists schemaName="shop" tableName="billing_address" />
