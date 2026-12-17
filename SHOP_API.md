@@ -29,6 +29,27 @@ to the comma-separated browser origins. Set the server-only `CLERK_SECRET_KEY`
 for customer profile provisioning. Spring verifies session tokens with the
 issuer's public keys and reads the role from `shop.users`.
 
+## Deploy the API on Vercel
+
+The root `vercel.json` selects the Container framework so Vercel builds the
+root `Dockerfile` and routes HTTP requests to Spring Boot. Leave any custom
+build command and output directory overrides disabled. Set `PORT=8080` in
+the Vercel project if the platform does not already supply a port, then
+configure the production database and Clerk values below.
+
+## Hosted storefront
+
+In the API host, set the `NEON_DATABASE_*` variables to the shop’s production
+database. For Clerk, set `CLERK_AUTHORIZED_PARTIES` to the hosted storefront
+origin (for example, `https://shop.example.com`). Use the same Clerk application
+for the API and storefront.
+
+Set the frontend host’s `API_ORIGIN` to this API’s HTTPS origin without `/api`.
+The storefront forwards its same-origin `/api/*` requests to Spring, including
+the bearer token for signed-in requests. After deploying, request
+`GET /api/catalog` directly on the API domain and on the storefront domain.
+Both should return HTTP 200 with the catalog JSON.
+
 ## Neon connection
 
 The `neon` profile is enabled by default and reads `NEON_DATABASE_URL`,
